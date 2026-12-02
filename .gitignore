@@ -1,0 +1,11 @@
+config.local.json
+__pycache__/
+.venv/
+/build/
+/projects/
+/runtime/
+/caches/
+*.ply
+*.mp4
+*.exe
+.DS_Store

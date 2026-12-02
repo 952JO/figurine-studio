@@ -1,0 +1,6 @@
+interface:
+  display_name: "Figurine Studio"
+  short_description: "Reconstruct physical objects and render Gaussian splats"
+  default_prompt: "Use $figurine-studio to reconstruct this object from my photos or video and show a novel-view preview."
+policy:
+  allow_implicit_invocation: true

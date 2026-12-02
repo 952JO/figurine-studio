@@ -1,0 +1,20 @@
+name: Portable preview
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up an isolated runtime and compile the renderer
+        run: python setup_studio.py --root "${{ runner.temp }}/scan workspace" --reserve-gib 0 --install-python --build-renderer
+      - name: Validate and render a synthetic PLY without a GPU
+        run: python -B tests/smoke.py
